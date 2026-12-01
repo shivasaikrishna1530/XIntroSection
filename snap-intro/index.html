@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snap | Make remote work</title>
+    <meta
+      name="description"
+      content="Get your team in sync, no matter your location. Streamline processes, create team rituals, and watch productivity soar."
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
+  </head>
+  <body>
+    <div class="overlay"></div>
+
+    <header>
+      <img class="logo" src="./assets/images/logo.svg" alt="snap's logo" />
+
+      <button class="menu-button" type="button" aria-label="Open menu">
+        <img class="open-menu" src="./assets/images/icon-menu.svg" alt="Open Menu" />
+      </button>
+
+      <nav aria-label="Primary">
+        <button class="menu-button menu-button-close" type="button" aria-label="Close menu">
+          <img class="close-menu" src="./assets/images/icon-close-menu.svg" alt="Close Menu" />
+        </button>
+
+        <div class="nav-links">
+          <div class="nav-link">
+            <button class="dropdown-toggle" type="button" aria-expanded="false">
+              Features
+              <img class="arrow" src="./assets/images/icon-arrow-down.svg" alt="" />
+            </button>
+            <div class="dropdown-list">
+              <div class="dropdown-link">
+                <a href="#" aria-label="todo-list">
+                  <img src="./assets/images/icon-todo.svg" alt="" />
+                  Todo List
+                </a>
+              </div>
+              <div class="dropdown-link">
+                <a href="#">
+                  <img src="./assets/images/icon-calendar.svg" alt="" />
+                  Calendar
+                </a>
+              </div>
+              <div class="dropdown-link">
+                <a href="#">
+                  <img src="./assets/images/icon-reminders.svg" alt="" />
+                  Reminders
+                </a>
+              </div>
+              <div class="dropdown-link">
+                <a href="#">
+                  <img src="./assets/images/icon-planning.svg" alt="" />
+                  Planning
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-link">
+            <button class="dropdown-toggle" type="button" aria-expanded="false">
+              Company
+              <img class="arrow" src="./assets/images/icon-arrow-down.svg" alt="" />
+            </button>
+            <div class="dropdown-list">
+              <div class="dropdown-link">
+                <a href="#">History</a>
+              </div>
+              <div class="dropdown-link">
+                <a href="#">Our Team</a>
+              </div>
+              <div class="dropdown-link">
+                <a href="#">Blog</a>
+              </div>
+            </div>
+          </div>
+
+          <a class="nav-link" href="#">Careers</a>
+          <a class="nav-link" href="#">About</a>
+        </div>
+
+        <div class="registration">
+          <button type="button">Login</button>
+          <button type="button">Register</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <picture>
+        <source media="(min-width: 900px)" srcset="./assets/images/image-hero-desktop.png" />
+        <img src="./assets/images/image-hero-mobile.png" alt="Person working on a laptop beside bold geometric shapes" />
+      </picture>
+
+      <div class="text-content">
+        <h1>Make <span>remote work</span></h1>
+        <p>Get your team in sync, no matter your location. Streamline processes, create team rituals, and watch productivity soar.</p>
+        <button class="learn-more" type="button">Learn more</button>
+        <div class="clients">
+          <img src="./assets/images/client-databiz.svg" alt="Databiz" />
+          <img src="./assets/images/client-audiophile.svg" alt="Audiophile" />
+          <img src="./assets/images/client-meet.svg" alt="Meet" />
+          <img src="./assets/images/client-maker.svg" alt="Maker" />
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p class="attribution">
+        Challenge by
+        <a href="https://crio.do" target="_blank" rel="noopener noreferrer">Crio.do</a>.
+      </p>
+    </footer>
+
+    <script>
+      window.__snapNavBound = true;
+      (function () {
+        var body = document.body;
+        function setMenu(open) {
+          body.classList.toggle("menu-open", open);
+        }
+        document.addEventListener(
+          "click",
+          function (event) {
+            var target = event.target;
+            if (!target || !target.closest) return;
+            if (target.closest(".menu-button") && !target.closest(".menu-button-close")) {
+              event.preventDefault();
+              event.stopPropagation();
+              setMenu(true);
+              return;
+            }
+            if (target.closest(".menu-button-close") || target.closest(".overlay")) {
+              event.preventDefault();
+              event.stopPropagation();
+              setMenu(false);
+              return;
+            }
+            var link = target.closest(".nav-links > .nav-link");
+            var button = link && link.querySelector(".dropdown-toggle");
+            if (!link || !button) return;
+            if (!target.closest("a")) event.preventDefault();
+            event.stopPropagation();
+            var willOpen = !link.classList.contains("link-open");
+            document.querySelectorAll(".nav-links > .nav-link").forEach(function (other) {
+              if (other === link) return;
+              other.classList.remove("link-open", "is-open");
+              var otherButton = other.querySelector("button");
+              if (otherButton) otherButton.setAttribute("aria-expanded", "false");
+            });
+            link.classList.toggle("link-open", willOpen);
+            link.classList.toggle("is-open", willOpen);
+            button.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          },
+          true
+        );
+        document.addEventListener("keydown", function (event) {
+          if (event.key !== "Escape") return;
+          setMenu(false);
+          document.querySelectorAll(".nav-links > .nav-link").forEach(function (link) {
+            link.classList.remove("link-open", "is-open");
+            var button = link.querySelector("button");
+            if (button) button.setAttribute("aria-expanded", "false");
+          });
+        });
+      })();
+    </script>
+    <script src="./script.js?v=5"></script>
+  </body>
+</html>

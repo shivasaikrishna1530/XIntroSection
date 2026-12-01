@@ -1,0 +1,14 @@
+{
+  "name": "remote-work",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 4177",
+    "build": "rm -rf dist && mkdir -p dist && cp index.html styles.css script.js dist/ && cp -r assets dist/assets",
+    "preview": "vite preview --host 0.0.0.0 --port 4177"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
